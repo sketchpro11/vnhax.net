@@ -2,7 +2,7 @@
 title: "Claude Sonnet 4.5 End-of-Life Schedule: Retirement Dates & Migration Alternatives"
 description: "Migration guide for engineering teams on Claude Sonnet 4.5: official retirement date (Nov 30, 2026), breaking changes, and alternatives (Sonnet 5.5, Sonnet 5, Haiku 4.5)."
 date: "2026-10-08"
-updatedAt: "2026-10-12"
+updatedAt: "2026-11-22"
 author: "Umar Hashmi"
 category: "Anthropic & Claude Models"
 tags: ["anthropic", "claude", "claude-sonnet-4-5", "end-of-life", "api-migration", "claude-sonnet-5-5"]
@@ -55,7 +55,7 @@ Additionally, **thinking tokens** generated during reasoning passes are billed a
 | **Price (in / out per MTok)** | $2 / $10 | $2 / $10 | $0.10 / $0.50 (prompts up to 100K tokens) |
 | **Best for** | Coding agents, reasoning, tool use | Short-term bridge if you are already on it | Classification, extraction, routing |
 
-Prices from Anthropic's [pricing page](https://platform.claude.com/docs/en/about-claude/pricing), checked 12 October 2026. Sonnet 5.5 has the same token prices as Sonnet 5 but cheaper prompt cache reads ($0.10 vs $0.20 per MTok).
+Prices from Anthropic's [pricing page](https://platform.claude.com/docs/en/about-claude/pricing), checked 22 November 2026. Sonnet 5.5 has the same token prices as Sonnet 5 but cheaper prompt cache reads ($0.10 vs $0.20 per MTok).
 
 **Recommendation:** move coding agents and reasoning pipelines to **Sonnet 5.5**, which is what Anthropic recommends. High-volume classification or extraction that used Sonnet 4.5 only because it was "good enough" may be far cheaper on **Haiku 5.5**. Test it on a sample of real requests first.
 

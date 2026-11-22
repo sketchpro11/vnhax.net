@@ -2,13 +2,13 @@
 title: "What Is Gemini 3.8 Flash Cyber? Google's Vulnerability-Finding Model Explained"
 description: "Gemini 3.8 Flash Cyber is Google's cybersecurity variant of Gemini 3.8 Flash, available to trusted defenders through the Fairwind Program. What it does, its benchmark results, who can get it, and how it compares with Claude Mythos 5.1."
 date: "2026-10-07"
-updatedAt: "2026-10-12"
+updatedAt: "2026-11-22"
 author: "Umar Hashmi"
 category: "Google AI & Research"
 tags: ["google", "gemini", "gemini-3-8-flash", "cybersecurity", "fairwind", "vulnerability-detection"]
 ---
 
-> **Quick answer (checked 12 October 2026):** **Gemini 3.8 Flash Cyber** is the cybersecurity version of Gemini 3.8 Flash, released by Google on **2 September 2026**. Google calls it its most capable cybersecurity model, with frontier-level performance in **vulnerability detection** and **automated patching**. It isn't publicly available: access goes to **trusted defenders through Google's new Fairwind Program**. The regular Gemini 3.8 Flash is available to everyone at **$0.75 / $3.75** per million input/output tokens.
+> **Quick answer (checked 22 November 2026):** **Gemini 3.8 Flash Cyber** is the cybersecurity version of Gemini 3.8 Flash, released by Google on **2 September 2026**. Google calls it its most capable cybersecurity model, with frontier-level performance in **vulnerability detection** and **automated patching**. It isn't publicly available: access goes to **trusted defenders through Google's new Fairwind Program**. The regular Gemini 3.8 Flash is available to everyone at **$0.75 / $3.75** per million input/output tokens.
 
 Google released two variants of Gemini 3.8 on the same day: the general **3.8 Flash** and the restricted **3.8 Flash Cyber**. Both are built on the same foundation; the Cyber version is tuned and released for defensive security work. Here is what Google has said about it, with sources at the end.
 
@@ -65,7 +65,7 @@ Most teams won't qualify for Fairwind. You can still:
 No. Google offers it only to trusted defenders through the Fairwind Program.
 
 ### How much does Gemini 3.8 Flash Cyber cost?
-Google hasn't published public pricing for the Cyber model. The standard Gemini 3.8 Flash costs $0.75 per million input tokens and $3.75 per million output tokens at its introductory price.
+Google hasn't published public pricing for the Cyber model. The standard Gemini 3.8 Flash costs $0.75 per million input tokens and $3.75 per million output tokens at its introductory price, which Google's [pricing page](https://aistudio.google.com/docs/pricing) says runs **through 31 December 2026**. From **1 January 2027** the Standard tier doubles to **$1.50 input and $7.50 output** per million tokens (output includes thinking tokens), so budget for the higher rate if you plan to use it next year.
 
 ### Can it write exploits?
 Google says it prioritized vulnerability fixing over offensive capabilities like exploitation.

@@ -2,13 +2,13 @@
 title: "GitHub Copilot Upfront Seat Billing for Business & Enterprise: What Changed on October 1"
 description: "Since 1 October 2026, Copilot Business and Enterprise customers who pay by card or PayPal are charged for seats upfront. What changed, what didn't, how proration and refunds work, and how admins should adjust."
 date: "2026-10-08"
-updatedAt: "2026-10-12"
+updatedAt: "2026-11-22"
 author: "Umar Hashmi"
 category: "GitHub & Developer Tools"
 tags: ["github", "github-copilot", "copilot-billing", "copilot-business", "copilot-enterprise", "developer-tools"]
 ---
 
-> **Quick answer (checked 12 October 2026):** If your organization pays for **Copilot Business or Copilot Enterprise by credit card or PayPal**, GitHub now charges for seats **upfront**. New seat assignments must be **paid for before the user gets access**, and from **1 October 2026** existing customers see an **upfront charge for all assigned seats at the start of each billing cycle**. **Removing a seat gives no prorated refund**, while **seats added mid-cycle are still prorated**. Prices didn't change. Customers billed by invoice or through Microsoft/Azure agreements aren't covered by this card/PayPal change.
+> **Quick answer (checked 22 November 2026):** If your organization pays for **Copilot Business or Copilot Enterprise by credit card or PayPal**, GitHub now charges for seats **upfront**. New seat assignments must be **paid for before the user gets access**, and from **1 October 2026** existing customers see an **upfront charge for all assigned seats at the start of each billing cycle**. **Removing a seat gives no prorated refund**, while **seats added mid-cycle are still prorated**. Prices didn't change. Customers billed by invoice or through Microsoft/Azure agreements aren't covered by this card/PayPal change.
 
 GitHub announced the change on 28 August 2026, alongside reopening Copilot Business and Enterprise sign-ups for card and PayPal customers. GitHub says the goal is stronger account vetting and more reliable service. Here is what it means in practice, based on GitHub's changelog and docs.
 

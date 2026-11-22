@@ -2,13 +2,13 @@
 title: "How to Increase num_ctx in Ollama (Modelfile, API and Env Var) Without Running Out of VRAM"
 description: "Three ways to raise Ollama's context window: Modelfile, API options and OLLAMA_CONTEXT_LENGTH. Ollama's current defaults, how to calculate KV cache memory correctly, and how to confirm the model still fits on your GPU."
 date: "2026-10-04"
-updatedAt: "2026-10-12"
+updatedAt: "2026-11-22"
 author: "Umar Hashmi"
 category: "AI Tools & Runtimes"
 tags: ["ollama", "local-llm", "context-window", "num-ctx", "kv-cache", "vram"]
 ---
 
-> **Quick answer (checked 12 October 2026):** Ollama's default context depends on your VRAM: **4K tokens under 24 GB**, **32K for 24–48 GB**, **256K at 48 GB+**. To raise it, set `PARAMETER num_ctx 32768` in a **Modelfile**, pass `"num_ctx"` in the API `options`, or start the server with **`OLLAMA_CONTEXT_LENGTH=32768`**. A bigger context needs more memory for the KV cache. For Llama 3.1 8B that is about **4 GiB at 32K tokens** (f16), on top of the 4.9 GB model. Check the result with **`ollama ps`**: you want `100% GPU`.
+> **Quick answer (checked 22 November 2026):** Ollama's default context depends on your VRAM: **4K tokens under 24 GB**, **32K for 24–48 GB**, **256K at 48 GB+**. To raise it, set `PARAMETER num_ctx 32768` in a **Modelfile**, pass `"num_ctx"` in the API `options`, or start the server with **`OLLAMA_CONTEXT_LENGTH=32768`**. A bigger context needs more memory for the KV cache. For Llama 3.1 8B that is about **4 GiB at 32K tokens** (f16), on top of the 4.9 GB model. Check the result with **`ollama ps`**: you want `100% GPU`.
 
 If your local model "forgets" the start of a long document or loses instructions in a long agent session, the context window is usually the reason. Ollama doesn't use a model's full native context by default, because a large window costs a lot of memory. This guide shows how to raise it safely, based on Ollama's documentation and the models' published configurations (sources at the end).
 

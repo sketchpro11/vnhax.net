@@ -2,13 +2,13 @@
 title: "Googlebook Laptops: Specs, Prices, Gemini Features and Release Date"
 description: "Google's Googlebook laptops from Acer, ASUS, Dell, HP and Lenovo start at $899. Confirmed specs, chips, battery life, Gemini features like Magic Pointer, what's included, and who should buy one."
 date: "2026-10-07"
-updatedAt: "2026-10-12"
+updatedAt: "2026-11-22"
 author: "Umar Hashmi"
 category: "Google AI & Research"
 tags: ["google", "googlebook", "gemini", "laptops", "android", "hardware"]
 ---
 
-> **Quick answer (checked 12 October 2026):** Googlebook is a new category of premium laptops built on Android with desktop features from ChromeOS and designed around Gemini. The first models come from **Acer, ASUS, Dell, HP and Lenovo**, start at **$899**, and began shipping in the US on **4 October 2026** (Canada, the UK, Ireland, France, Germany and Australia a day later). Every model has at least **16 GB RAM, 256 GB storage** and an **NPU rated at over 45 TOPS**, and every purchase includes **12 months of Google AI Pro**.
+> **Quick answer (checked 22 November 2026):** Googlebook is a new category of premium laptops built on Android with desktop features from ChromeOS and designed around Gemini. The first models come from **Acer, ASUS, Dell, HP and Lenovo**, start at **$899**, and began shipping in the US on **4 October 2026** (Canada, the UK, Ireland, France, Germany and Australia a day later). Every model has at least **16 GB RAM, 256 GB storage** and an **NPU rated at over 45 TOPS**, and every purchase includes **12 months of Google AI Pro**.
 
 Google first previewed Googlebook in May 2026 and announced the first devices and prices on 21 September. Google doesn't build these laptops itself. It sets a hardware baseline and five PC makers design their own models. Here is what is confirmed so far, based on Google's announcement and launch coverage linked at the end.
 

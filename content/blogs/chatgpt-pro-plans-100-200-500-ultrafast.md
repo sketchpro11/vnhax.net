@@ -1,14 +1,14 @@
 ---
 title: "ChatGPT Pro 100 vs Pro 200 vs Pro 500: Prices, Limits and Ultrafast Explained"
-description: "OpenAI now sells three ChatGPT Pro plans at $100, $200 and $500 a month. What each includes, what changed for Pro 200, how Ultrafast works, and which plan makes sense."
+description: "OpenAI sells three ChatGPT Pro plans at $100, $200 and $500 a month. What each includes, why the Pro 200 cut was cancelled, how Ultrafast works, and which plan makes sense."
 date: "2026-10-12"
-updatedAt: "2026-10-12"
+updatedAt: "2026-11-22"
 author: "Umar Hashmi"
 category: "OpenAI & Models"
 tags: ["openai", "chatgpt-pro", "chatgpt-pro-500", "ultrafast", "gpt-6-astra", "pricing"]
 ---
 
-> **Quick answer (checked 12 October 2026):** ChatGPT Pro now comes in three monthly plans: **Pro 100 ($100)**, **Pro 200 ($200)** and **Pro 500 ($500)**. All three include Pro models, Codex, deep research, image creation, memory and file uploads. The difference is how much usage you get, and only **Pro 500 includes Ultrafast**, OpenAI's fastest speed mode for GPT-6 Astra and GPT-6.1 Sol. New Pro 200 subscribers get a smaller allowance than before; eligible existing subscribers keep the old allowance until **29 October 2026**.
+> **Quick answer (checked 22 November 2026):** ChatGPT Pro comes in three monthly plans: **Pro 100 ($100)**, **Pro 200 ($200)** and **Pro 500 ($500)**. All three include Pro models, Codex, deep research, image creation, memory and file uploads. The difference is how much usage you get, and only **Pro 500 includes Ultrafast**, OpenAI's fastest speed mode for GPT-6 Astra and GPT-6.1 Sol. **Update:** OpenAI has **cancelled the Pro 200 usage cut** it announced on 29 September. Every Pro 200 subscriber now gets the higher allowance, and Pro 100 and Pro 500 had their Work and Codex allowances doubled.
 
 OpenAI announced the new Pro lineup at DevDay on 29 September 2026, and the announcement caused a lot of confusion, partly because the $200 plan got cheaper in value on the same day a $500 plan appeared. I went through OpenAI's Help Center, its pricing pages and the developer docs to pin down what is actually confirmed. Everything below links to those sources so you can check it yourself.
 
@@ -25,18 +25,23 @@ That is exactly how OpenAI describes the plans on its [About ChatGPT Pro tiers](
 
 ### What about "25x Plus" and "10x Plus"?
 
-You will see multiples like "Pro 500 = 25x Plus" and "Pro 200 cut from 20x to 10x Plus" in news coverage of DevDay. Those figures come from press reports of the launch, not from OpenAI's help documentation, which only says that each plan includes more usage than the one below it. Treat them as a rough guide, and check the usage meter in **Settings → Usage** once you subscribe.
+You will see multiples like "Pro 500 = 25x Plus" and "Pro 200 cut from 20x to 10x Plus" in news coverage of DevDay. Those figures come from press reports of the launch, not from OpenAI's help documentation, which only says that each plan includes more usage than the one below it. The "Pro 200 cut" figure is now out of date, because OpenAI cancelled that reduction (see below). Treat any multiple as a rough guide, and check the usage meter in **Settings → Usage** once you subscribe.
 
 ## What changed for Pro 200
 
-This is the part that matters if you already pay $200 a month.
+This is the part that matters if you already pay $200 a month, and it has changed since launch.
 
-- **Pro 200 is open to new subscribers again**, still at $200 a month.
-- **New subscriptions get a lower usage allowance** than Pro 200 used to include. OpenAI says this reflects its "increasingly efficient models".
-- **Grandfathering:** if you had an active Pro 200 subscription at any time from **22 September 2026 to 10 a.m. Pacific on 29 September 2026**, you keep the previous allowance **until 29 October 2026**, as long as your subscription stays active. After that, it moves to the new, lower allowance. The price stays the same.
-- Keeping the old allowance does **not** give you Ultrafast. You are still on Pro 200.
+**At DevDay (29 September)**, OpenAI said new Pro 200 subscriptions would get a lower usage allowance, and that existing subscribers would keep the old allowance only for a limited grandfathering period.
 
-All of this is from the [OpenAI Help Center](https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers). If you are affected, OpenAI says you will get an email.
+**Now (checked 22 November 2026)**, OpenAI's help page says that reduction is **cancelled**:
+
+- **Every Pro 200 subscriber gets the higher allowance.** If you already had it, you keep it. If you were moved to the lower allowance, it has been doubled to match.
+- **No action needed.** The updated allowance applies automatically, without waiting for renewal. You don't need to cancel and resubscribe, and resubscribing gives you the same allowance as everyone else.
+- **The weekly GPT-6 Pro message limit** on Pro 200 now matches the higher limit too.
+- **The price is unchanged** at $200 a month, and Pro 200 still does **not** include Ultrafast.
+- **Pro 100 and Pro 500** had their Work and Codex allowances doubled from their previous levels.
+
+All of this is from the [OpenAI Help Center](https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers). OpenAI doesn't give an exact date for the change, so check your usage meter in **Settings → Usage** if you want to confirm it on your account.
 
 ## What Ultrafast actually is
 
@@ -83,7 +88,7 @@ My take, based on what OpenAI has published:
 
 - **Stay on Plus ($20)** if you mostly chat, write and ask the occasional coding question, and you rarely hit limits.
 - **Pro 100** is the sensible first step if you hit Plus limits regularly, especially in Codex.
-- **Pro 200** is worth it if you run Codex or deep research for hours most days. If you are grandfathered, enjoy the old allowance until 29 October, then watch your usage meter to see whether the new allowance is still enough.
+- **Pro 200** is worth it if you run Codex or deep research for hours most days. Now that the usage cut is cancelled, it is a better deal than it looked at DevDay.
 - **Pro 500** only makes sense if you specifically need Ultrafast in ChatGPT or Codex, or you consistently max out Pro 200. Remember that Ultrafast uses your allowance 8x faster.
 - **Developers** who only need speed for a specific feature may be better off with Ultrafast in the API, where you pay per token instead of $500 a month.
 
@@ -92,10 +97,10 @@ I don't subscribe to Pro 500 myself, so this is an explainer based on OpenAI's d
 ## Frequently asked questions
 
 ### Is the $200 Pro plan being discontinued?
-No. Pro 200 is still sold at $200 a month and is open to new subscribers again, but new subscriptions include a lower usage allowance.
+No. Pro 200 is still sold at $200 a month and is open to new subscribers.
 
 ### Do I keep my old Pro 200 limits?
-If you had an active Pro 200 subscription between 22 September and 10 a.m. PT on 29 September 2026, you keep the previous allowance until 29 October 2026 while your subscription stays active.
+Yes. OpenAI cancelled the reduction it announced on 29 September. Existing subscribers keep the higher allowance, anyone who had been moved to the lower allowance has it doubled to match, and new subscribers get the same allowance. It applies automatically.
 
 ### Can I get Ultrafast on Pro 100 or Pro 200 by buying credits?
 No. At launch, Ultrafast in ChatGPT and Codex is limited to Pro 500 and eligible Enterprise and Edu plans.

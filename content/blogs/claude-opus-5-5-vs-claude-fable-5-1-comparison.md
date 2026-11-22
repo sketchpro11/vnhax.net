@@ -2,13 +2,15 @@
 title: "Claude Opus 5.5 vs. Claude Fable 5.1: Reasoning Power vs. Creative Synthesis"
 description: "Technical comparison of Claude Opus 5.5 vs Claude Fable 5.1: 1M context windows, pricing, reasoning benchmarks, and agentic coding capabilities."
 date: "2026-10-07"
-updatedAt: "2026-10-12"
+updatedAt: "2026-11-22"
 author: "Umar Hashmi"
 category: "Anthropic & Claude Models"
 tags: ["anthropic", "claude-opus-5-5", "claude-fable-5-1", "llm-comparison", "ai-reasoning", "coding-agents"]
 ---
 
 > **Quick evaluation:** Start with **Claude Opus 5.5**. It is faster, more cost-effective, and exceptionally strong for day-to-day software engineering, architecture reviews, and complex analytical writing. Escalate to **Claude Fable 5.1** only when high-difficulty, multi-hour autonomous tasks fail to converge on Opus 5.5 even under elevated reasoning effort settings. Both models feature a 1-million-token context window; unit pricing and reasoning ceilings are what separate them.
+
+> **Update (checked 22 November 2026):** Anthropic released **Claude Fable 5.2** on **9 November 2026**. It replaces Fable 5.1 as the model Anthropic recommends when Opus 5.5 falls short, costs **$8 / $40** per million input/output tokens (20% less than Fable 5.1's $10 / $50), has the same 1M context and 128K max output, and is listed with **moderate** latency, the same as Opus 5.5. Fable 5.1 is still available. Everything below compares Opus 5.5 with Fable 5.1; for a new project, test **Fable 5.2** (`claude-fable-5-2`) instead of 5.1 as your escalation model.
 
 Picture this dilemma. It is late evening, and you are preparing a large-scale codebase refactor for morning deployment. You feed multiple modules and test suites into your coding harness. The model produces an articulate, clean-looking response. You run the test runner, and eleven integration assertions fail silently due to subtle state mutations.
 
@@ -86,7 +88,7 @@ Fable 5.1 is the model you escalate to when tasks demand deep self-verification:
 
 Claude Opus 5.5 represents the ideal cost-to-performance equilibrium for daily engineering workflows. Claude Fable 5.1 provides an uncompromising reasoning ceiling when complex tasks warrant premium compute allocation. By setting Opus 5.5 as your baseline and configuring dynamic routing to Fable 5.1 for unresolvable problems, teams achieve both cost efficiency and frontier accuracy.
 
-All specifications in the table above come from Anthropic's [models overview](https://platform.claude.com/docs/en/about-claude/models/overview) and [pricing page](https://platform.claude.com/docs/en/about-claude/pricing), checked 12 October 2026. The task recommendations are my own suggestions for how to apply Anthropic's guidance, not Anthropic rules.
+All specifications in the table above come from Anthropic's [models overview](https://platform.claude.com/docs/en/about-claude/models/overview) and [pricing page](https://platform.claude.com/docs/en/about-claude/pricing), checked 12 October 2026 and re-checked 22 November 2026 (Opus 5.5 and Fable 5.1 prices unchanged). The task recommendations are my own suggestions for how to apply Anthropic's guidance, not Anthropic rules.
 
 ## Sources
 

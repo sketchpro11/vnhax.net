@@ -1,98 +1,98 @@
 {
   "ponytail": {
-    "stars": 186295,
-    "forks": 10313,
+    "stars": 196679,
+    "forks": 11089,
     "license": "MIT",
     "language": "JavaScript",
-    "pushedAt": "2026-10-29T11:59:31Z",
-    "fetchedAt": "2026-11-07T19:32:55.280Z"
+    "pushedAt": "2026-11-22T02:31:58Z",
+    "fetchedAt": "2026-11-22T14:26:07.543Z"
   },
   "impeccable": {
-    "stars": 105381,
-    "forks": 6262,
+    "stars": 114813,
+    "forks": 6843,
     "license": "Apache-2.0",
     "language": "Rust",
-    "pushedAt": "2026-11-07T03:10:10Z",
-    "fetchedAt": "2026-11-07T19:32:55.635Z"
+    "pushedAt": "2026-11-22T13:08:03Z",
+    "fetchedAt": "2026-11-22T14:26:07.918Z"
   },
   "ecc": {
-    "stars": 299062,
-    "forks": 44183,
+    "stars": 308690,
+    "forks": 45416,
     "license": "MIT",
     "language": "JavaScript",
-    "pushedAt": "2026-11-06T21:21:50Z",
-    "fetchedAt": "2026-11-07T19:32:55.979Z"
+    "pushedAt": "2026-11-20T01:13:45Z",
+    "fetchedAt": "2026-11-22T14:26:08.343Z"
   },
   "effect": {
-    "stars": 17501,
-    "forks": 899,
+    "stars": 17650,
+    "forks": 918,
     "license": "MIT",
     "language": "TypeScript",
-    "pushedAt": "2026-11-07T18:55:20Z",
-    "fetchedAt": "2026-11-07T19:32:56.350Z"
+    "pushedAt": "2026-11-22T10:23:55Z",
+    "fetchedAt": "2026-11-22T14:26:08.725Z"
   },
   "caveman": {
-    "stars": 118147,
-    "forks": 6870,
+    "stars": 122101,
+    "forks": 7123,
     "license": "Apache-2.0",
     "language": "Go",
-    "pushedAt": "2026-11-07T03:27:47Z",
-    "fetchedAt": "2026-11-07T19:32:56.727Z"
+    "pushedAt": "2026-11-22T06:55:27Z",
+    "fetchedAt": "2026-11-22T14:26:09.117Z"
   },
   "agent-reach": {
-    "stars": 109960,
-    "forks": 9839,
+    "stars": 113911,
+    "forks": 10231,
     "license": "MIT",
     "language": "Python",
-    "pushedAt": "2026-11-06T12:57:05Z",
-    "fetchedAt": "2026-11-07T19:32:57.117Z"
+    "pushedAt": "2026-11-08T02:17:48Z",
+    "fetchedAt": "2026-11-22T14:26:09.486Z"
   },
   "voicestudio": {
-    "stars": 103698,
-    "forks": 11518,
+    "stars": 116310,
+    "forks": 12938,
     "license": "AGPL-3.0",
     "language": "Python",
-    "pushedAt": "2026-11-07T19:32:17Z",
-    "fetchedAt": "2026-11-07T19:32:57.474Z"
+    "pushedAt": "2026-11-22T10:41:51Z",
+    "fetchedAt": "2026-11-22T14:26:09.846Z"
   },
   "ai-job-search": {
-    "stars": 70248,
-    "forks": 22657,
+    "stars": 72995,
+    "forks": 23374,
     "license": "MIT",
     "language": "Python",
-    "pushedAt": "2026-11-07T19:15:54Z",
-    "fetchedAt": "2026-11-07T19:32:58.165Z"
+    "pushedAt": "2026-11-22T05:39:21Z",
+    "fetchedAt": "2026-11-22T14:26:10.236Z"
   },
   "claude-plugins-official": {
-    "stars": 46349,
-    "forks": 4823,
+    "stars": 47951,
+    "forks": 4983,
     "license": "Apache-2.0",
     "language": "Python",
-    "pushedAt": "2026-11-07T07:28:22Z",
-    "fetchedAt": "2026-11-07T19:32:58.550Z"
+    "pushedAt": "2026-11-21T07:27:49Z",
+    "fetchedAt": "2026-11-22T14:26:10.625Z"
   },
   "t3code": {
-    "stars": 50990,
-    "forks": 9860,
+    "stars": 70839,
+    "forks": 12031,
     "license": "MIT",
     "language": "TypeScript",
-    "pushedAt": "2026-11-07T19:14:30Z",
-    "fetchedAt": "2026-11-07T19:32:58.931Z"
+    "pushedAt": "2026-11-22T14:25:33Z",
+    "fetchedAt": "2026-11-22T14:26:10.998Z"
   },
   "claude-mem": {
-    "stars": 114380,
-    "forks": 9924,
+    "stars": 118968,
+    "forks": 10340,
     "license": "Apache-2.0",
     "language": "TypeScript",
-    "pushedAt": "2026-11-07T19:25:24Z",
-    "fetchedAt": "2026-11-07T19:32:59.282Z"
+    "pushedAt": "2026-11-22T10:14:24Z",
+    "fetchedAt": "2026-11-22T14:26:11.358Z"
   },
   "lightpanda": {
-    "stars": 41561,
-    "forks": 2061,
+    "stars": 42349,
+    "forks": 2147,
     "license": "AGPL-3.0",
     "language": "Zig",
-    "pushedAt": "2026-11-07T13:46:07Z",
-    "fetchedAt": "2026-11-07T19:32:59.674Z"
+    "pushedAt": "2026-11-22T03:08:11Z",
+    "fetchedAt": "2026-11-22T14:26:11.841Z"
   }
 }

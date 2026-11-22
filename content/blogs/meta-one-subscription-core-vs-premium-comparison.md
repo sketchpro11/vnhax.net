@@ -2,13 +2,13 @@
 title: "Meta One Explained: Core vs Premium, Plus Plans and Creator Tiers (Prices & Features)"
 description: "Meta One bundles Instagram, Facebook, WhatsApp and Meta AI subscriptions. Core is $7.99 and Premium $19.99 a month; creator and business plans start at $14.99. What each plan includes and which one you actually need."
 date: "2026-10-07"
-updatedAt: "2026-10-12"
+updatedAt: "2026-11-22"
 author: "Umar Hashmi"
 category: "Meta & Llama Ecosystem"
 tags: ["meta", "meta-one", "meta-ai", "instagram", "whatsapp", "subscriptions"]
 ---
 
-> **Quick answer (checked 12 October 2026):** **Meta One** is Meta's new subscription family across Instagram, Facebook, WhatsApp and Meta AI, launched worldwide on **15 September 2026**. For individuals there are three single-app **Plus** plans ($2.99–$3.99 a month) and two bundles: **Core ($7.99/month)** and **Premium ($19.99/month)**. Both bundles include all three Plus plans plus more use of Meta's AI image and video tools; Premium simply has the highest AI limits. The **verified badge** is part of the creator and business plans, starting with **Essential at $14.99/month**. Meta says the core apps and everyday Meta AI stay free.
+> **Quick answer (checked 22 November 2026):** **Meta One** is Meta's new subscription family across Instagram, Facebook, WhatsApp and Meta AI, launched worldwide on **15 September 2026**. For individuals there are three single-app **Plus** plans ($2.99–$3.99 a month) and two bundles: **Core ($7.99/month)** and **Premium ($19.99/month)**. Both bundles include all three Plus plans plus more use of Meta's AI image and video tools; Premium simply has the highest AI limits. The **verified badge** is part of the creator and business plans, starting with **Essential at $14.99/month**. Meta says the core apps and everyday Meta AI stay free.
 
 Meta now shows a lot of subscription options in its apps, and the naming is confusing. Here is the whole lineup on one page, based on launch coverage (sources at the end). US prices are shown; Meta says pricing and availability vary by region, app and account.
 

@@ -2,13 +2,13 @@
 title: "OpenAI Private Intelligence Explained: ZDR With Private Safety Processing"
 description: "OpenAI's Private Intelligence lets API customers keep Zero Data Retention while OpenAI still detects misuse across interactions. How Private Safety Processing works, what customers must set up, Private Inference, and how it compares with Anthropic EFS."
 date: "2026-10-07"
-updatedAt: "2026-10-12"
+updatedAt: "2026-11-22"
 author: "Umar Hashmi"
 category: "OpenAI & Models"
 tags: ["openai", "private-intelligence", "zero-data-retention", "private-safety-processing", "enterprise-security", "compliance"]
 ---
 
-> **Quick answer (checked 12 October 2026):** **Private Intelligence** is OpenAI's umbrella name for privacy options aimed at businesses. Its main live piece is **Zero Data Retention (ZDR) with Private Safety Processing (PSP)**, which OpenAI began rolling out to API customers on **22 September 2026**. OpenAI keeps no copy of your prompts or responses; instead, selected interactions are **encrypted and stored in your own cloud storage for 30 days**, where an automated, hardware-attested review system with **no human access** checks them for misuse across interactions. A second piece, **Private Inference**, which applies confidential computing to inference itself, is in **preview**.
+> **Quick answer (checked 22 November 2026):** **Private Intelligence** is OpenAI's umbrella name for privacy options aimed at businesses. Its main live piece is **Zero Data Retention (ZDR) with Private Safety Processing (PSP)**, which OpenAI began rolling out to API customers on **22 September 2026**. OpenAI keeps no copy of your prompts or responses; instead, selected interactions are **encrypted and stored in your own cloud storage for 30 days**, where an automated, hardware-attested review system with **no human access** checks them for misuse across interactions. A second piece, **Private Inference**, which applies confidential computing to inference itself, is in **preview**.
 
 Both OpenAI and Anthropic hit the same wall this year: their newest models are capable enough that some misuse only shows up across many interactions, but big customers refuse to let the AI provider keep their data. Both came up with a similar answer: keep the data in the customer's cloud and let automated systems do the review. This article covers OpenAI's version, based on its own announcement and developer guide.
 

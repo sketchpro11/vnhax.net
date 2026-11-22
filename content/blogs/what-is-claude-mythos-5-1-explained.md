@@ -2,13 +2,15 @@
 title: "What Is Claude Mythos 5.1? How It Differs From Fable 5.1 and Who Can Use It"
 description: "Claude Mythos 5.1 is the same model as Claude Fable 5.1 with different safeguards, available only through Anthropic's trusted access programs for cybersecurity and life sciences. What that means, who qualifies, and what it costs."
 date: "2026-10-07"
-updatedAt: "2026-11-08"
+updatedAt: "2026-11-22"
 author: "Umar Hashmi"
 category: "Anthropic & Claude Models"
 tags: ["anthropic", "claude", "claude-mythos", "claude-fable", "ai-safety", "cybersecurity"]
 ---
 
 > **Quick answer (checked 8 November 2026):** Anthropic released **Claude Fable 5.1** and **Claude Mythos 5.1** on **1 September 2026**. They are **the same model with different levels of safeguards**. Fable 5.1 is generally available. Mythos 5.1 is only available through Anthropic's **trusted access programs**, and its safeguards are designed for **cybersecurity** and **life sciences** work. According to Anthropic's docs, Mythos 5.1 has the same specifications and pricing as Fable 5.1.
+
+> **Update (checked 22 November 2026):** On **9 November 2026** Anthropic released the next pair, **Claude Fable 5.2** and **Claude Mythos 5.2**, following the same pattern: Fable 5.2 is available to everyone, and Mythos 5.2's cyber capabilities are offered through the Cyber Verification Program (Claude Enterprise customers can also use them through Claude Security). Both cost **$8 / $40** per million input/output tokens, down from $10 / $50 for the 5.1 models. Anthropic says Fable 5.2's cyber and biology safeguards are as robust as Fable 5.1's but block fewer legitimate requests. The 5.1 models are still listed and priced as below.
 
 The name "Mythos" has picked up a lot of myth. You will see it described as an unrestricted hacking model or a secret science AI. Anthropic's own description is much more ordinary, and more useful to understand. Everything below comes from Anthropic's announcement and developer docs, linked at the end.
 
@@ -74,6 +76,8 @@ Anthropic's docs list the same pricing as Claude Fable 5.1.
 
 ## Sources
 
+- Anthropic: [Claude Fable 5.2 and Claude Mythos 5.2](https://www.anthropic.com/news/claude-fable-and-mythos-5-2) (9 November 2026)
+- Claude Platform Docs: [Pricing](https://platform.claude.com/docs/en/about-claude/pricing)
 - Anthropic: [Introducing Claude Fable 5.1 and Claude Mythos 5.1](https://www.anthropic.com/claude-fable-and-mythos-5-1) (1 September 2026)
 - Claude Platform Docs: [Claude Mythos 5.1 overview](https://platform.claude.com/docs/en/models/mythos-5-1/overview)
 - Anthropic: [Expanding the Cyber Verification Program](https://www.anthropic.com/news/cyber-verification-program)

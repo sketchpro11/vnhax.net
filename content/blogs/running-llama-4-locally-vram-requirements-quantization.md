@@ -2,13 +2,13 @@
 title: "Running Llama 4 Locally: Real VRAM Requirements, Quantization and What Fits on Your GPU"
 description: "How much memory Llama 4 Scout and Maverick really need, using Meta's specs and Ollama's published model sizes. Why 17B active doesn't mean 17B of VRAM, how KV cache quantization helps, and what to run on an 8 GB laptop instead."
 date: "2026-10-05"
-updatedAt: "2026-10-12"
+updatedAt: "2026-11-22"
 author: "Umar Hashmi"
 category: "Local AI & Runtimes"
 tags: ["llama-4", "vram-requirements", "quantization", "ollama", "llama-cpp", "local-llm"]
 ---
 
-> **Quick answer (checked 12 October 2026):** Llama 4 is a mixture-of-experts family. **Scout** has **109B total parameters** (17B active, 16 experts) and **Maverick** has **400B total** (17B active, 128 experts). Because *all* experts must sit in memory, Ollama's 4-bit downloads are **67 GB for Scout** and **245 GB for Maverick**. No single consumer GPU holds either one fully. A 24 GB card can only run Scout by offloading most of it to system RAM, and an 8 GB laptop GPU like mine shouldn't try.
+> **Quick answer (checked 22 November 2026):** Llama 4 is a mixture-of-experts family. **Scout** has **109B total parameters** (17B active, 16 experts) and **Maverick** has **400B total** (17B active, 128 experts). Because *all* experts must sit in memory, Ollama's 4-bit downloads are **67 GB for Scout** and **245 GB for Maverick**. No single consumer GPU holds either one fully. A 24 GB card can only run Scout by offloading most of it to system RAM, and an 8 GB laptop GPU like mine shouldn't try.
 
 "17B active parameters" is the most misleading number in local AI right now. It makes Llama 4 sound like it should run anywhere a 17B model does. It doesn't, and this guide explains why using Meta's own specs and the actual file sizes Ollama publishes (sources at the end). I haven't run Scout myself: my laptop has an 8 GB RTX 3070 Ti, which is exactly the kind of machine this model doesn't fit on. The last section covers what to run instead.
 

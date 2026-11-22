@@ -2,13 +2,13 @@
 title: "How to Download and Install the Gemini App on Windows 11 and 10 (Alt + Space Guide)"
 description: "Google's official Gemini app for Windows launched on 10 September 2026. Where to download it safely, how to install and sign in, how the Alt + Space shortcut works, what's free vs paid, and how to fix common problems."
 date: "2026-10-08"
-updatedAt: "2026-10-12"
+updatedAt: "2026-11-22"
 author: "Umar Hashmi"
 category: "Google AI & Research"
 tags: ["google", "gemini", "gemini-windows", "windows-11", "desktop-apps", "productivity-tools"]
 ---
 
-> **Quick answer (checked 12 October 2026):** Google released the official **Gemini app for Windows** on **10 September 2026**, available **globally for Windows 10 and 11**. Download it only from **[gemini.google/desktop](https://gemini.google/desktop/)**, install it, sign in with your Google account, then press **Alt + Space** from any app to open Gemini over your work. The shortcut can be changed in the app's settings. The app is free to use with a Google account; Google says "selected features" need a Google AI subscription.
+> **Quick answer (checked 22 November 2026):** Google released the official **Gemini app for Windows** on **10 September 2026**, available **globally for Windows 10 and 11**. Download it only from **[gemini.google/desktop](https://gemini.google/desktop/)**, install it, sign in with your Google account, then press **Alt + Space** from any app to open Gemini over your work. The shortcut can be changed in the app's settings. The app is free to use with a Google account; Google says "selected features" need a Google AI subscription.
 
 Before September 2026, "Gemini on Windows" meant a browser tab or a third-party wrapper. Now there is an official desktop app from Google. Here is how to get it safely and what it actually does, based on Google's announcement and download page (sources at the end).
 

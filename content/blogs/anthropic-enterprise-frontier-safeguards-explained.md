@@ -2,13 +2,13 @@
 title: "Anthropic Enterprise Frontier Safeguards (EFS) Explained: Zero Retention With Misuse Monitoring"
 description: "Enterprise Frontier Safeguards lets companies use Claude Fable 5.1 without Anthropic keeping their data: monitoring data lives in the customer's own cloud and alerts go to the customer's team. How it works, why it exists, rollout dates and what to do now."
 date: "2026-10-07"
-updatedAt: "2026-10-12"
+updatedAt: "2026-11-22"
 author: "Umar Hashmi"
 category: "Anthropic & Claude Models"
 tags: ["anthropic", "claude", "enterprise-ai", "data-retention", "ai-security", "compliance"]
 ---
 
-> **Quick answer (checked 12 October 2026):** **Enterprise Frontier Safeguards (EFS)** is a system Anthropic announced on **1 September 2026**. It aims to give enterprises the privacy of **zero data retention (ZDR)** while still detecting misuse of powerful models like Claude Fable 5.1. The trick: the activity data needed for monitoring is stored **in the customer's own cloud account** (for example Amazon S3, Azure Blob Storage or Google Cloud Storage), under the customer's keys, and alerts go **to the customer's own reviewers**, with no Anthropic human review required. EFS rolls out **in phases starting later this fall**; until then, eligible customers get ZDR on Fable 5 and Fable 5.1.
+> **Quick answer (checked 22 November 2026):** **Enterprise Frontier Safeguards (EFS)** is a system Anthropic announced on **1 September 2026**. It aims to give enterprises the privacy of **zero data retention (ZDR)** while still detecting misuse of powerful models like Claude Fable 5.1. The trick: the activity data needed for monitoring is stored **in the customer's own cloud account** (for example Amazon S3, Azure Blob Storage or Google Cloud Storage), under the customer's keys, and alerts go **to the customer's own reviewers**, with no Anthropic human review required. EFS rolls out **in phases starting later this fall**; until then, eligible customers get ZDR on Fable 5 and Fable 5.1.
 
 If your company uses or is evaluating Claude, EFS is one of the most important announcements of the year, because it solves a real blocker for banks, hospitals and law firms. Here is what it is, based on Anthropic's announcement (linked at the end).
 

@@ -291,3 +291,24 @@ Fixed:
 - **Site search:** the index had old repo numbers (ECC 68/293, Impeccable 61, Caveman as a "Go proxy"), wrong Agent-Reach tags, a "Newsletter" that does not exist, and was missing 6 repos and 2 components. Repo and component entries are now generated from `lib/repos-data.ts` and `lib/components-data.ts`.
 - **Component taglines:** removed unverified marketing claims ("live engagement metrics", "Conversion-optimized", "Production-ready", "High-impact").
 - **Renamed GitHub repos:** links updated to ai-job-search-dev/ai-job-search and turboderp-org/exllamav2.
+
+---
+
+## Freshness pass (22 November 2026, not committed)
+
+Context: the AdSense rejection came from a review requested **before** the 8 November fixes went live, so those fixes have not been reviewed yet. This pass re-checked the 24 articles still labelled "checked 12 October" against official sources.
+
+**Facts changed and updated:**
+- `chatgpt-pro-plans-100-200-500-ultrafast`: OpenAI **cancelled** the Pro 200 usage cut; every Pro 200 subscriber gets the higher allowance, and Pro 100/500 Work and Codex allowances doubled. The "grandfathered until 29 October" text was removed (OpenAI Help Center).
+- `github-copilot-project-hydrafusion-explained`: added the 14 Oct update (new model pool, per-stage effort, Cascade judge step, parallel critics) and **HydraFusion Max** (GitHub changelog 2026-10-14).
+- `meta-muse-ai-agent-guide-how-to-use`: no longer US-only (Singapore 27 Oct, Australia 17 Nov); real-time voice and avatars since 5 Nov; Mac app; encrypted mode still pending (Meta Newsroom).
+- `claude-opus-5-5-vs-claude-fable-5-1-comparison` and `what-is-claude-mythos-5-1-explained`: added **Claude Fable 5.2 / Mythos 5.2** (9 Nov, $8/$40); Fable 5.2 is now Anthropic's recommended escalation model. Anthropic hub intro updated to match.
+- `what-is-gemini-3-8-flash-cyber-explained`: intro price ends 31 Dec 2026; from 1 Jan 2027 it is $1.50/$7.50 (Google AI Studio pricing).
+
+**Re-checked, no change needed (checked date moved to 22 November):** EFS, OpenAI Private Intelligence, Googlebook, Gemini for Windows, Copilot prepaid seats, Meta One, Grok 4.7 pricing, Sonnet 4.5 retirement (still 30 Nov), Claude Code CLI (`--add-dir` and `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD`), SoL-Refiner, Ollama `num_ctx` defaults, Llama 4 Ollama sizes (67 GB / 245 GB).
+
+**Not re-checked (still say 12 October):** the conceptual guides on SLM deployment, production RAG, vector DB costs, shadow AI, MCP security, multi-persona prompts, token proxies, real-time web data, and the Claude Code / Antigravity / Grok Build comparison. They have few time-sensitive facts.
+
+**Follow-up:** `claude-sonnet-4-5-retirement-end-of-life-schedule` must be updated after 30 November 2026.
+
+Verified: `npm run build` passes; updated pages render with no console errors.

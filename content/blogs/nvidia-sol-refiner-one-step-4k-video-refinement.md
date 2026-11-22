@@ -2,13 +2,13 @@
 title: "NVIDIA SoL-Refiner Explained: One-Step 4K Refinement for AI Video"
 description: "SoL-Refiner from NVIDIA Research turns low-resolution AI video into high-resolution output with a single denoising step, across generators like WAN, Cosmos-Nano, SANA-Video and MiniMax H3. How it works, the reported speedups, and where to get the code and weights."
 date: "2026-10-08"
-updatedAt: "2026-10-12"
+updatedAt: "2026-11-22"
 author: "Umar Hashmi"
 category: "Tech Platforms & Infrastructure"
 tags: ["nvidia", "sol-refiner", "video-generation", "super-resolution", "diffusion", "open-weights"]
 ---
 
-> **Quick answer (checked 12 October 2026):** **SoL-Refiner** ("Speed-of-Light One-Step Refinement for High-Resolution Video") is a research model from **NVIDIA Research** (Efficient AI Team and Singapore Lab), published on arXiv on **29 September 2026**. Instead of generating every frame at full resolution, you generate a cheap low-resolution draft with any video model, then SoL-Refiner refines it to high resolution, up to **4K**, in **a single denoising step**. Code is in NVIDIA's Sana repository and weights are on Hugging Face.
+> **Quick answer (checked 22 November 2026):** **SoL-Refiner** ("Speed-of-Light One-Step Refinement for High-Resolution Video") is a research model from **NVIDIA Research** (Efficient AI Team and Singapore Lab), published on arXiv on **29 September 2026**. Instead of generating every frame at full resolution, you generate a cheap low-resolution draft with any video model, then SoL-Refiner refines it to high resolution, up to **4K**, in **a single denoising step**. Code is in NVIDIA's Sana repository and weights are on Hugging Face.
 
 High-resolution AI video is slow because cost grows quickly with the number of pixels and frames. A common workaround is "generate small, then upscale", but most refiners need several sampling steps, which creates a second bottleneck. SoL-Refiner's idea is to do that refinement in **one step**. Everything below comes from NVIDIA's project page, paper and code repository (linked at the end). I haven't run it myself; the reported numbers come from NVIDIA's own measurements on data-center GPUs.
 

@@ -2,13 +2,13 @@
 title: "GitHub Copilot HydraFusion vs Auto: How Multi-Model Routing Works"
 description: "HydraFusion is a research preview in GitHub Copilot that orchestrates several models per task. How its Single, Cascade and Critique patterns work, how it differs from Auto, how to enable it, and what it costs."
 date: "2026-10-07"
-updatedAt: "2026-10-12"
+updatedAt: "2026-11-22"
 author: "Umar Hashmi"
 category: "GitHub & Developer Tools"
 tags: ["github", "github-copilot", "hydrafusion", "model-routing", "multi-model-ai", "developer-tools"]
 ---
 
-> **Quick answer (checked 12 October 2026):** HydraFusion shows up in the GitHub Copilot model picker, but it isn't a model. It is a **runtime orchestrator** that picks an execution pattern for each prompt: **Single** (one model), **Cascade** (a cheap model drafts, a stronger one takes over if needed) or **Critique** (a model from another family reviews the draft). It is a **research preview**, available in Copilot CLI, VS Code 1.140+ and the GitHub Copilot app for Copilot Pro, Pro+, Business and Enterprise. You pay each model's normal rate, so a HydraFusion task can cost more AI credits than a single-model request.
+> **Quick answer (checked 22 November 2026):** HydraFusion shows up in the GitHub Copilot model picker, but it isn't a model. It is a **runtime orchestrator** that picks an execution pattern for each prompt: **Single** (one model), **Cascade** (a cheap model drafts, then a judge accepts it or asks for a repair) or **Critique** (critics from other model families review the draft). Since **14 October 2026** there is also **HydraFusion Max**, a higher-effort option for the hardest tasks. Both are **research previews** in Copilot CLI, VS Code and the GitHub Copilot app for Copilot Pro, Pro+, Business and Enterprise. You pay each model's normal rate, so a HydraFusion task can cost more AI credits than a single-model request.
 
 GitHub Copilot now gives you two ways to avoid picking a model yourself: **Auto** and **HydraFusion**. They sound similar, but they solve different problems. This guide explains both, based on GitHub's own documentation and changelog (linked at the end).
 
@@ -26,8 +26,19 @@ For every prompt, HydraFusion uses capability signals for reasoning, code genera
 | Pattern | What happens | Time and cost |
 |---|---|---|
 | **Single** | One model completes the task. | Behaves much like a normal single-model request. |
-| **Cascade** | An efficient model drafts a solution; a quality gate accepts it or escalates to a stronger model. | Slower and more expensive only if it escalates. |
-| **Critique** | One model drafts, a read-only critic from a **different model family** reviews it, and the first model revises once. | Takes longest, because it adds review passes. |
+| **Cascade** | An efficient model drafts a solution; a judging step checks it and asks for a repair only when needed. | Slower and more expensive only if a repair is needed. |
+| **Critique** | One model drafts, read-only critics from **different model families** review it in parallel, and the first model revises. | Takes longest, because it adds review passes. |
+
+## What changed on 14 October: updated pool and HydraFusion Max
+
+GitHub's [14 October changelog](https://github.blog/changelog/2026-10-14-hydrafusion-updates-and-new-max-option) made four changes:
+
+- **New model pool:** Claude Opus 5.5, GPT-6 Astra, GPT-6.1 Sol and GPT-6 Luna. Which ones a task uses depends on the pattern.
+- **Reasoning effort per stage:** drafts now run at medium effort and reviews at high effort. Before, each model used its default.
+- **Smarter Cascade and Critique:** Cascade gained the judging step described above (it used to escalate straight to a stronger model). Critique now inspects your workspace with tools instead of relying mainly on text summaries, and runs several critics in parallel.
+- **HydraFusion Max:** same architecture, tuned for the most demanding tasks with higher reasoning effort where depth matters. GitHub describes regular HydraFusion as the balanced option with moderate token savings, so expect Max to use more AI credits.
+
+Both options are available in VS Code, the GitHub Copilot app and Copilot CLI, and both are still research previews.
 
 A few details from the docs are worth knowing:
 
@@ -82,6 +93,7 @@ It can be. Each model call is billed at that model's standard rate, and the Auto
 ## Sources
 
 - GitHub Changelog: [HydraFusion in VS Code and the GitHub Copilot app (30 September 2026)](https://github.blog/changelog/2026-09-30-hydrafusion-in-vs-code-and-the-github-copilot-app/)
+- GitHub Changelog: [HydraFusion updates and new Max option (14 October 2026)](https://github.blog/changelog/2026-10-14-hydrafusion-updates-and-new-max-option)
 - GitHub Docs: [Using HydraFusion](https://docs.github.com/en/early-access/copilot/hydrafusion)
 - InfoQ: [GitHub HydraFusion coverage and benchmark results](https://infoq.com/news/2026/09/github-hydrafusion/)
 

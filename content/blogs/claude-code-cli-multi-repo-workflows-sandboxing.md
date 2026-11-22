@@ -2,13 +2,13 @@
 title: "Claude Code Across Multiple Repositories: --add-dir, CLAUDE.md and Sandboxing"
 description: "How to use Claude Code on a feature that spans several repositories: --add-dir and /add-dir, how CLAUDE.md files load, the built-in sandbox for Bash, permission modes, and running it headless in CI. Based on Claude Code's official docs."
 date: "2026-10-08"
-updatedAt: "2026-10-12"
+updatedAt: "2026-11-22"
 author: "Umar Hashmi"
 category: "Anthropic & Claude Models"
 tags: ["anthropic", "claude-code", "cli-agents", "developer-tools", "sandboxing", "monorepo"]
 ---
 
-> **Quick answer (checked 12 October 2026):** Start Claude Code in your main repository and give it access to sibling repos with **`claude --add-dir ../other-repo`** (or **`/add-dir`** during a session). Put project rules in **`CLAUDE.md`**. Note that CLAUDE.md files in added directories are **not loaded by default**; set `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1` if you want them. For safety, turn on Claude Code's **built-in sandbox** (`/sandbox`), which limits where Bash commands can write and which domains they can reach. For CI, run it headless with **`claude -p "..."`**.
+> **Quick answer (checked 22 November 2026):** Start Claude Code in your main repository and give it access to sibling repos with **`claude --add-dir ../other-repo`** (or **`/add-dir`** during a session). Put project rules in **`CLAUDE.md`**. Note that CLAUDE.md files in added directories are **not loaded by default**; set `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1` if you want them. For safety, turn on Claude Code's **built-in sandbox** (`/sandbox`), which limits where Bash commands can write and which domains they can reach. For CI, run it headless with **`claude -p "..."`**.
 
 Real features rarely live in one repository: an API change touches the backend service, the web client and a shared types package. Claude Code can work across all of them in one session, but only if you set it up properly. This guide sticks to features that exist in Claude Code's [official documentation](https://code.claude.com/docs/en/cli-reference) and its CLI help. Many guides online invent config files and flags, so I've checked each one.
 

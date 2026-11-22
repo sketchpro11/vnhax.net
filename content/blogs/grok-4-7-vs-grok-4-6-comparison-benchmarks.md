@@ -2,7 +2,7 @@
 title: "Grok 4.7 vs. Grok 4.6: Colossus Cluster Scaling, Coding & Real-Time Reasoning"
 description: "Technical benchmark comparison between Grok 4.7 and Grok 4.6: Colossus cluster training scale, real-time X telemetry, coding accuracy, and latency."
 date: "2026-10-07"
-updatedAt: "2026-10-12"
+updatedAt: "2026-11-22"
 author: "Umar Hashmi"
 category: "xAI & Grok Models"
 tags: ["xai", "grok-4-7", "grok-4-6", "colossus-supercluster", "model-benchmarks", "coding-agents"]
@@ -96,7 +96,7 @@ xAI says Grok 4.7 uses an entirely new safeguard stack. It reports that the mode
 
 ## Grok 4.7 API Pricing and Token Costs
 
-According to xAI's [Grok 4.7 model page](https://docs.x.ai/developers/models/grok-4.7) (checked 12 October 2026), the model ID is `grok-4.7` and it costs:
+According to xAI's [Grok 4.7 model page](https://docs.x.ai/developers/models/grok-4.7) (checked 22 November 2026), the model ID is `grok-4.7` and it costs:
 
 | Token type | Price per 1M tokens |
 |---|---|
