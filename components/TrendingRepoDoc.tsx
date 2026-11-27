@@ -1224,6 +1224,306 @@ export const TRENDING_DOCS: Record<string, TrendingDocConfig> = {
       { icon: '🗑️', title: 'Uninstall', body: 'Ask your agent to uninstall; it lists what will be removed and deletes only what Agent-Reach installed.' },
     ],
   },
+
+  tokeneconomizer: {
+    accent: ACCENTS.emerald,
+    badges: ['#1 PYTHON REPO OF THE DAY (TRENDSHIFT)', 'MICROSOFT RESEARCH + UC BERKELEY', 'ARXIV 2610.22732', 'CLAUDE CODE · CODEX · COPILOT CLI', 'MIT LICENSE'],
+    image: '/images/TokenEconomizer by vnhax.net.png',
+    imageAlt: 'TokenEconomizer: a plugin learns facts, prunes unused tools and guards against loops so repeat coding-agent sessions cost less',
+    kicker: 'microsoft / TokenEconomizer — experience-driven cost control for coding agents',
+    title: 'TokenEconomizer: Make Coding Agents Cheaper in the Repos You Use Every Day',
+    lead: (
+      <>
+        <strong>Your agent forgets everything between sessions. TokenEconomizer remembers what it costs to forget.</strong>
+        <br />
+        A research plugin that learns from earlier sessions in a repository, then trims repeated waste in the next ones: facts the agent keeps
+        rediscovering, tools it never uses, and turns stuck in loops. The agent, its model and its code stay unchanged.
+      </>
+    ),
+    metrics: [
+      { value: '18.4–30.9%', label: 'Lower mean cost', note: 'Five agent–model combinations on 277 SWE-Bench tasks (paper)' },
+      { value: '30 / 30', label: 'Cells cheaper than default', note: 'Every repository × combination in the paper' },
+      { value: '4 / 5', label: 'Combinations with higher Pass@1', note: 'One combination dropped 1.0 point' },
+    ],
+    flow: {
+      title: 'The Three Mechanisms',
+      intro: 'Each has its own switch. Defaults from the README:',
+      steps: [
+        { name: 'Micro-skills (off)', desc: 'Learns repository facts, such as "run tests with python -m pytest", from repeated failures and a periodic review. A fact is injected only after three sessions confirm it.' },
+        { name: 'Tool pruning (on)', desc: 'Leaves out tools unused over 10 prompts across 2+ sessions, or over 5 sessions, through the agent\'s own settings. One command restores them.' },
+        { name: 'Loop guard (on)', desc: 'When a turn keeps hitting the same failures, a judge model checks whether it is stuck and, if at least 70% sure, adds one short redirect.' },
+        { name: 'Never stops a turn', desc: 'If a turn is still stuck after the redirect, it tells you how to interrupt it. Stopping is always your call.' },
+      ],
+    },
+    tables: [
+      {
+        title: 'Results per Agent and Model (Paper)',
+        intro: 'Cost change and Pass@1 change versus the same agent without the plugin, on SWE-Bench tasks. The plugin\'s own model calls are included.',
+        columns: ['Agent + model', 'Cost · Pass@1'],
+        rows: [
+          ['Claude Code + Sonnet 5', '−23.6% · +1.3'],
+          ['Claude Code + Opus 4.8', '−30.9% · −1.0'],
+          ['Codex + GPT-5.6 Terra', '−24.7% · +0.9'],
+          ['Codex + GPT-5.6 Sol', '−26.1% · +1.6'],
+          ['Copilot CLI + Sonnet 5', '−18.4% · +2.6'],
+        ],
+      },
+      {
+        title: 'Agent Support',
+        columns: ['Agent', 'Status'],
+        rows: [
+          ['Claude Code 2.1.300–2.1.329', 'Supported; tool pruning removes single tools'],
+          ['Codex 0.153.1–0.171.0', 'Supported; prunes capability packages (needs 0.141.0+ for hooks)'],
+          ['Copilot CLI 1.0.83–1.0.114', 'Supported; prunes whole MCP servers'],
+          ['Pi 1.2.0–1.5.2', 'Supported; no pruning (Pi loads only four tools)'],
+          ['opencode, Cursor Agent, Grok Build, Hermes, Antigravity CLI, Factory Droid', 'Experimental, with fewer features'],
+        ],
+      },
+    ],
+    install: {
+      label: 'Quick Start',
+      title: 'Install in Claude Code',
+      primary: 'git clone https://github.com/microsoft/TokenEconomizer.git && claude plugin marketplace add "$PWD/TokenEconomizer" && claude plugin install tokeneconomizer@tokeneconomizer',
+      note: (
+        <>
+          Needs Python 3.10+ on PATH and no API key of its own. Start {code('claude')} in a repository, then run{' '}
+          {code('/tokeneconomizer:status')} and, once per machine, {code('/tokeneconomizer:toolprune refresh-catalog')}. Keep the clone in place:
+          the plugin runs from it.
+        </>
+      ),
+      extras: [
+        { label: 'Codex:', cmd: 'codex plugin marketplace add "$PWD/TokenEconomizer" && codex plugin add tokeneconomizer@tokeneconomizer' },
+        { label: 'Copilot CLI:', cmd: 'copilot plugin marketplace add "$PWD/TokenEconomizer" && copilot plugin install tokeneconomizer@tokeneconomizer' },
+        { label: 'Pi:', cmd: 'pi install git:github.com/microsoft/TokenEconomizer' },
+        { label: 'Turn micro-skills on (Claude Code):', cmd: '/tokeneconomizer:config set microskills=on' },
+        { label: 'Give pruned tools back:', cmd: '/tokeneconomizer:toolprune restore' },
+        { label: 'Disable for one session:', cmd: 'TE_DISABLE=1 claude' },
+      ],
+    },
+    split: [
+      {
+        title: 'Why Repeat Sessions Waste Tokens',
+        body: 'Every turn resends the agent\'s instructions, every loaded tool definition and the conversation so far. Developers run the same agent on the same repository again and again, so the same facts get rediscovered, the same unused tools get sent and the same kinds of failing loops recur. TokenEconomizer treats a repository\'s sessions as one history instead of starting each from zero.',
+      },
+      {
+        title: 'Built to Be Reversible',
+        body: 'Facts form only from repeated evidence and are dropped when later sessions contradict them. Pruned tools come back with one command and are never removed again. The loop guard only redirects and informs you. Settings files it creates are kept out of git, and if any part fails, your session carries on as if the plugin were not installed.',
+      },
+    ],
+    honest: {
+      title: 'Limits to Plan Around',
+      intro: 'From the README and the paper:',
+      items: [
+        ['Best on repeat work', 'Savings come from learning across sessions in the same repository. One-off tasks in new repositories saved less (6–20% on the security benchmarks).'],
+        ['Research code', 'This is a research project with tested version ranges. Newer agent versions than those listed have not been tested yet.'],
+        ['Micro-skills costs model calls', 'It is off by default because its fact proposer adds calls, and the payoff depends on the repository.'],
+        ['Hidden notices in Claude Code', 'Plugin lines show only in the detailed transcript (Ctrl+O), so check what it pruned with the toolprune command.'],
+      ],
+    },
+    cards: [
+      { icon: '📄', title: 'Paper', body: 'arXiv 2610.22732, by authors from UC Berkeley, Microsoft Research and Microsoft Security. The experiments/ folder reruns the SWE-Bench and Web-Bench results.' },
+      { icon: '🔒', title: 'Privacy', body: 'What it learns stays on your machine in ~/.tokeneconomizer. It never handles credentials.' },
+      { icon: '⚖️', title: 'License', body: <><strong>MIT License.</strong> Standard-library Python package with offline tests.</> },
+    ],
+  },
+
+  'elephant-goldfish-model': {
+    accent: ACCENTS.sky,
+    badges: ['GOOGLE OPEN SOURCE', 'SPEC-DRIVEN DEVELOPMENT', 'FRESH-CONTEXT REVIEWERS', 'CLAUDE CODE · CODEX · ANTIGRAVITY', 'APACHE-2.0 LICENSE'],
+    image: '/images/Elephant-Goldfish Model by vnhax.net.png',
+    imageAlt: 'Elephant-Goldfish Model: an elephant agent drafts a design with project context, goldfish subagents review it without the conversation, and you approve',
+    kicker: 'google / elephant-goldfish-model — design with an elephant, review with a goldfish',
+    title: 'Elephant-Goldfish Model: Better Specs From AI Agents, Reviewed With Fresh Eyes',
+    lead: (
+      <>
+        <strong>The agent that helped you design a feature shares all your blind spots.</strong>
+        <br />
+        EGM gives the drafting to an &quot;Elephant&quot; that remembers your whole project, and the review to &quot;Goldfish&quot; subagents that see
+        only the document and the code it references. You make the trade-offs and approve the spec before anything is built.
+      </>
+    ),
+    metrics: [
+      { value: '8 skills', label: 'Brainstorm to drift report', note: 'Use any one on its own' },
+      { value: '5 stages', label: 'Per design review', note: 'Design, clarity, fit with the code, implementation plan' },
+      { value: '6+ hosts', label: 'Where it runs', note: 'Claude Code, Codex, Antigravity, ChatGPT/Codex desktop, Cowork, ChatGPT Work' },
+    ],
+    flow: {
+      title: 'The Full Workflow',
+      intro: 'In Claude Code and Antigravity, prefix each command with /egm: (in Codex, pick the skill from the skill picker):',
+      steps: [
+        { name: 'egm-brainstorm', desc: 'Discuss requirements and trade-offs; fresh reviewers challenge the idea, and the agreed direction is saved in concepts_brief.md.' },
+        { name: 'egm-draft', desc: 'Turn the brief into design_draft.md, pausing after each section for your feedback.' },
+        { name: 'egm-review', desc: 'Goldfish reviewers check the design, its clarity, its fit with the code and the implementation plan.' },
+        { name: 'egm-resolve', desc: 'Work through the findings you choose to address, then approve the design and ask your agent to implement it.' },
+      ],
+    },
+    tables: [
+      {
+        title: 'Who Holds Which Context',
+        columns: ['Role', 'Sees · Does'],
+        rows: [
+          ['Elephant', 'Your project, requirements and earlier decisions · explores the problem and drafts the spec'],
+          ['Goldfish', 'Only the document and its referenced sources, no earlier chat · finds missing assumptions and risks'],
+          ['You', 'The goals and constraints that matter · resolve trade-offs and approve what gets built'],
+        ],
+      },
+      {
+        title: 'Skills You Can Use Alone',
+        columns: ['Skill', 'Use it to…'],
+        rows: [
+          ['egm-review', 'Review an existing design doc, README or PR plan against the live code'],
+          ['egm-drift-report', 'Compare a folder of docs with the current source and list where they diverge'],
+          ['egm-bootstrap', 'Create or update documentation for an existing codebase'],
+          ['egm-lite', 'Fast-track small iterations, spec revisions, refactors and bug fixes'],
+          ['egm-review-loop', 'Run a chosen group of reviewers and standards on any document'],
+        ],
+      },
+    ],
+    install: {
+      label: 'Quick Start',
+      title: 'Install in Claude Code',
+      primary: 'claude plugin marketplace add google/elephant-goldfish-model && claude plugin install egm@egm',
+      note: (
+        <>
+          Start a new session after installing, then try a 60-second review on something you already have:{' '}
+          {code('/egm:egm-review docs/designs/webhooks.md')}. Install the complete plugin so its skills can read the reviewer prompts and document
+          standards.
+        </>
+      ),
+      extras: [
+        { label: 'Codex CLI:', cmd: 'codex plugin marketplace add google/elephant-goldfish-model && codex plugin add egm@egm' },
+        { label: 'Antigravity CLI:', cmd: 'agy plugin install https://github.com/google/elephant-goldfish-model' },
+        { label: 'Check docs against code:', cmd: '/egm:egm-drift-report docs/designs/' },
+        { label: 'Start a new design:', cmd: '/egm:egm-brainstorm Add webhook delivery to this project.' },
+      ],
+    },
+    split: [
+      {
+        title: 'Why a Reviewer With No Memory Helps',
+        body: 'During a design chat, you and the agent agree on many things without writing them down. A reviewer who was part of that chat reads the spec and fills those gaps from memory. A goldfish reviewer cannot, so every requirement the document leaves implicit shows up as a question. That is exactly what a developer, or another agent, implementing the spec later would hit.',
+      },
+      {
+        title: 'Works on Projects You Already Have',
+        body: 'You do not need to adopt the full workflow. Point egm-review at an existing design doc or PR plan, or run egm-drift-report on your docs folder to see where documentation and code disagree. You decide whether to update the document or the code.',
+      },
+    ],
+    honest: {
+      title: 'Limits to Plan Around',
+      intro: 'From the README and setup docs:',
+      items: [
+        ['Needs fresh subagents', 'If your agent cannot start fresh subagent contexts, EGM stops the review instead of running reviewers that remember the chat.'],
+        ['Not an official Google product', 'It is open source in Google\'s organization, but the README says it is not an officially supported Google product.'],
+        ['Reviews are not tests', 'The README states that a review does not replace tests or human judgment.'],
+        ['Command prefixes vary', 'Some Antigravity CLI versions need the /egm: prefix to find a command; keep it to be safe.'],
+      ],
+    },
+    cards: [
+      { icon: '🐘', title: 'Origin', body: 'Based on Dave Rensin\'s essay "Elephants, Goldfish and the New Golden Age of Software Engineering".' },
+      { icon: '📚', title: 'Docs', body: 'egm.dev and the repository\'s getting_started.md, harnesses.md and architecture docs.' },
+      { icon: '⚖️', title: 'License', body: <><strong>Apache 2.0.</strong> Free for commercial use.</> },
+    ],
+  },
+
+  'rust-anything': {
+    accent: ACCENTS.amber,
+    badges: ['#1 RUST REPO OF THE WEEK (TRENDSHIFT)', 'RECORD · DIFF · GATE', 'TS · PYTHON · GO · C · RUBY · JAVA', 'MCP SERVER + AGENT SKILL', 'MIT OR APACHE-2.0'],
+    image: '/images/Rust Anything by vnhax.net.png',
+    imageAlt: 'Rust Anything: an app goes through profile, record, bridge, diff, bench and gate steps until a Rust port matches the original',
+    kicker: 'erkamyaman / rust-anything — rewrite in Rust and prove it still behaves the same',
+    title: 'Rust Anything: Port Your App to Rust Piece by Piece, Checked Against the Original',
+    lead: (
+      <>
+        <strong>&quot;Rewrite it in Rust&quot; is easy to ask an AI. Proving the rewrite behaves the same is the hard part.</strong>
+        <br />
+        Rust Anything records what your existing code does, replays every recorded case against the Rust port, and only switches a port on
+        when everything matches and a strict gate passes. You or your coding agent write the Rust; it decides when you are done.
+      </>
+    ),
+    metrics: [
+      { value: '128.6 s → 6.9 s', label: 'Prettier on 2,360 files', note: 'Byte-identical output (project result)' },
+      { value: '74 → 3.5 MB', label: 'json-server idle memory', note: '514 of 514 HTTP cases matching (project result)' },
+      { value: '0.56x', label: 'vercel/ms per call', note: 'Slower, and the project publishes it' },
+    ],
+    flow: {
+      title: 'The Loop for Every Unit',
+      intro: 'A port is done only when gate passes:',
+      steps: [
+        { name: 'profile → analyze', desc: 'Run a real workload, rank the hot functions, and plan which units to port first and in what order.' },
+        { name: 'bridge → record', desc: 'Generate a Rust crate and a wrapper so callers keep the same API, then record what the original returns or throws on generated edge cases and your own tests.' },
+        { name: 'port → diff', desc: 'Your agent writes src/port.rs; diff replays every recorded case and shows where the first difference is.' },
+        { name: 'bench → shadow', desc: 'Time both sides including the bridge, and run them side by side before switching anything on.' },
+        { name: 'gate → enable', desc: 'Strict checks pass, then enable switches the port on for every caller; disable restores the original files byte for byte.' },
+      ],
+    },
+    tables: [
+      {
+        title: 'What gate Checks',
+        intro: 'From the documentation. A port that only memorizes the recorded answers does not pass.',
+        columns: ['Check', 'What it means'],
+        rows: [
+          ['Code quality', 'cargo fmt, clippy with -D warnings, tests and an unsafe-code audit'],
+          ['Error paths', 'A recorded failing case for every error path of the original; no unwrap/expect/panic where the original returns an error'],
+          ['Recording integrity', 'Not stale (original unchanged since record) and not altered (no cases edited or removed)'],
+          ['Cheat guard', 'Refuses answer tables, deleted failing tests and edited cases'],
+          ['Size', 'No more than 3x the original\'s lines plus 50'],
+        ],
+      },
+      {
+        title: 'Language Support',
+        columns: ['Language', 'Status and runtime'],
+        rows: [
+          ['TypeScript / JavaScript', 'Verified on json-server, Fuse.js, vercel/ms and x18n; Node 22.6+'],
+          ['Python', 'Supported; Python 3.9+'],
+          ['C, Go, Ruby, Java', 'Supported; C compiler, Go 1.21+, Ruby 3+, JDK 17+'],
+          ['PHP, C#, Kotlin, PowerShell', 'Preview'],
+        ],
+      },
+    ],
+    install: {
+      label: 'Quick Start',
+      title: 'Install and Port the Slow Part',
+      primary: 'npm install -g rust-anything && rust-anything setup',
+      note: (
+        <>
+          {code('setup')} registers the MCP server and workflow skill with Claude Code, Codex, Cursor, Gemini CLI and OpenCode. Then run{' '}
+          {code('rust-anything go -- <slow command of your app>')} on a <strong>copy</strong> of the project with a test database: recording runs
+          your real code on many inputs.
+        </>
+      ),
+      extras: [
+        { label: 'Or with Cargo:', cmd: 'cargo install rust-anything' },
+        { label: 'Record the original:', cmd: 'rust-anything record <crate>' },
+        { label: 'Replay against the port:', cmd: 'rust-anything diff <crate>' },
+        { label: 'Decide if it is done:', cmd: 'rust-anything gate <crate>' },
+        { label: 'Switch the port on / off:', cmd: 'rust-anything enable <crate>   # disable <crate> to undo' },
+      ],
+    },
+    split: [
+      {
+        title: 'When Rust Is Slower, and What It Does About It',
+        body: 'Every call from JavaScript, Python or Go into Rust crosses a bridge, and runtimes like V8 run small functions in nanoseconds. So a small function called once per item is often slower after porting. The project publishes these results, including x18n\'s 29 ported functions being slower than TypeScript. profile finds the loop around such a function, --batch moves the whole loop into Rust, and go only switches on a port that is not slower for its callers.',
+      },
+      {
+        title: 'A Green Gate Has Limits',
+        body: 'Passing means the Rust matches every recorded case, nothing more. Behavior the recording never exercised can still differ. The docs have a "What it can\'t catch" page, and fuzz with --keep adds fresh inputs the recording missed. Coverage of the original\'s lines is reported so you can see how much the cases actually ran.',
+      },
+    ],
+    honest: {
+      title: 'Limits to Plan Around',
+      intro: 'From the project documentation:',
+      items: [
+        ['Run it on a copy', 'record and app record call your real code on many inputs; anything that writes files, uses a database or calls the network does so once per case.'],
+        ['Only as good as the recording', 'Behavior outside the recorded cases is not checked. Add your own tests with --from-tests and use fuzz.'],
+        ['Not always faster', 'Per-call ports of small functions are often slower; follow bench\'s verdict.'],
+        ['Young project', 'Created in November 2026. PHP, C#, Kotlin and PowerShell are still in preview.'],
+      ],
+    },
+    cards: [
+      { icon: '🤖', title: 'Agents', body: 'MCP tools for every step plus a workflow skill for Claude Code, Codex, Cursor, Gemini CLI and OpenCode.' },
+      { icon: '📘', title: 'Docs', body: 'rustanything.ai, including real-world case studies with the slow results next to the fast ones.' },
+      { icon: '⚖️', title: 'License', body: <><strong>MIT OR Apache-2.0.</strong> Ports and generated code in your repository are yours.</> },
+    ],
+  },
 };
 
 export default function TrendingRepoDoc({ slug }: { slug: string }) {

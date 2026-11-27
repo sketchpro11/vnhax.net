@@ -693,6 +693,168 @@ export const REPOS_DATA: Record<string, RepoDetails> = {
       },
     ],
   },
+  tokeneconomizer: {
+    slug: 'tokeneconomizer',
+    name: 'TokenEconomizer',
+    repoFullName: 'microsoft/TokenEconomizer',
+    githubUrl: 'https://github.com/microsoft/TokenEconomizer',
+    image: '/images/TokenEconomizer by vnhax.net.png',
+    language: 'Python',
+    license: 'MIT',
+    stars: '8.2k',
+    forks: '581',
+    category: 'Token Optimization',
+    topics: ['token-optimization', 'cost-reduction', 'claude-code', 'codex', 'github-copilot', 'coding-agents', 'research'],
+    summary:
+      'A research plugin from Microsoft Research and UC Berkeley that makes coding agents cheaper in repositories you use often. It learns from earlier sessions, then remembers repository facts, stops loading unused tools and redirects turns that are stuck in loops, without changing the agent itself.',
+    metaDescription:
+      'TokenEconomizer (microsoft/TokenEconomizer) review: the Microsoft Research plugin that cut coding-agent cost 18–31% on SWE-Bench. How micro-skills, tool pruning and the loop guard work, install for Claude Code, Codex and Copilot CLI, and limits.',
+    whyUse:
+      'Coding agents pay again on every turn for their instructions, every loaded tool and the conversation so far. When you use the same agent on the same repository every day, much of that is repeated waste: the agent rediscovers that tests run with python -m pytest, sends tool definitions it never uses, or keeps retrying the same failing fix. TokenEconomizer learns from the sessions you have already run in a repository and trims that waste in the next ones. It needs no API key of its own, runs its few model calls through your existing agent login, and keeps everything it learns on your machine.',
+    architecture:
+      'Three mechanisms, each with its own on/off switch. Micro-skills (off by default) learns repository facts from failures that repeat across sessions and from a model that reviews every third session; a fact is injected at session start only after three sessions confirm it, and dropped if later sessions contradict it. Tool pruning (on by default) leaves out tools that went unused over 10 prompts across at least 2 sessions, or over 5 sessions, by writing to the agent\'s own settings file; one command restores them. The loop guard (on by default) sends a turn that keeps hitting the same failures to a judge model, and if the judge is at least 70% sure it is stuck, adds one short redirect; it never stops a turn itself. The package is standard-library Python and stores its state in ~/.tokeneconomizer.',
+    benchmarks:
+      'The paper (arXiv 2610.22732) ran five agent–model combinations on the same 277 SWE-Bench tasks from six repositories, starting each repository with nothing learned and counting the plugin\'s own model calls. Mean cost fell 18.4–30.9%, every one of the 30 repository × combination cells was cheaper, and Pass@1 rose in 4 of 5 combinations (for example Claude Code with Sonnet 5: 23.6% cheaper, +1.3 Pass@1; with Opus 4.8: 30.9% cheaper, −1.0 Pass@1). Savings were smaller on Web-Bench (16–21%) and on security-auditing tasks in new repositories (6–20%). These are the authors\' own measurements.',
+    quickstart:
+      '# Claude Code (Python 3.10+ on PATH)\ngit clone https://github.com/microsoft/TokenEconomizer.git\nclaude plugin marketplace add "$PWD/TokenEconomizer"\nclaude plugin install tokeneconomizer@tokeneconomizer\n\n# Then inside Claude Code\n/tokeneconomizer:status\n/tokeneconomizer:toolprune refresh-catalog',
+    keyTakeaways: [
+      'Research plugin from Microsoft Research and UC Berkeley, MIT licensed.',
+      'Paper result: 18.4–30.9% lower mean cost on 277 SWE-Bench tasks, cheaper in all 30 cells.',
+      'Three mechanisms: repository facts, unused-tool pruning and a loop guard.',
+      'Works with Claude Code, Codex, Copilot CLI and Pi; more agents are experimental.',
+      'Pays off on repositories you work in repeatedly, not on one-off tasks.',
+    ],
+    faqs: [
+      {
+        question: 'Does TokenEconomizer need its own API key?',
+        answer:
+          'No. Its model calls, the fact proposer and the loop-guard judge, run through your own agent on the same plan or login, and their cost is included in its reports.',
+      },
+      {
+        question: 'Which coding agents does it support?',
+        answer:
+          'Claude Code, Codex, the GitHub Copilot CLI and Pi are supported. opencode, Cursor Agent, Grok Build, Hermes Agent, the Antigravity CLI and Factory Droid are experimental, and some of them get only part of the features.',
+      },
+      {
+        question: 'Can it make my agent worse at tasks?',
+        answer:
+          'It is designed not to: facts form only from repeated evidence, tools are removed only after going unused, and the loop guard leaves turns that are still making progress alone. In the paper, Pass@1 rose in 4 of 5 combinations and fell by 1.0 point in one (Claude Code with Opus 4.8).',
+      },
+      {
+        question: 'How do I undo tool pruning?',
+        answer:
+          'Run the toolprune restore command (for example /tokeneconomizer:toolprune restore in Claude Code). It removes only the plugin\'s own entries, and tools you give back are not removed again.',
+      },
+    ],
+  },
+  'elephant-goldfish-model': {
+    slug: 'elephant-goldfish-model',
+    name: 'Elephant-Goldfish Model',
+    repoFullName: 'google/elephant-goldfish-model',
+    githubUrl: 'https://github.com/google/elephant-goldfish-model',
+    image: '/images/Elephant-Goldfish Model by vnhax.net.png',
+    language: 'Python',
+    license: 'Apache-2.0',
+    stars: '23.3k',
+    forks: '1.7k',
+    category: 'Spec-Driven Development',
+    topics: ['spec-driven-development', 'design-review', 'claude-code', 'codex', 'antigravity', 'agent-skills', 'subagents'],
+    summary:
+      'An open-source plugin from Google for AI coding assistants that splits design work into two roles: an "Elephant" agent that holds your project context and drafts the specification, and "Goldfish" reviewers that read the draft with no memory of the conversation, to catch unstated assumptions before any code is written.',
+    metaDescription:
+      'Elephant-Goldfish Model (google/elephant-goldfish-model) review: Google\'s open-source plugin for designing with AI agents and reviewing specs with fresh subagents. Skills, install for Claude Code, Codex and Antigravity, and limits.',
+    whyUse:
+      'The agent that helped you design a feature is the worst reviewer of that design: it shares every assumption you made in the conversation. EGM fixes this with fresh reviewers. The Elephant drafts the specification with full context, then Goldfish subagents read only the document and the source code it references, without the earlier chat, and report gaps, unclear requirements and implementation risks. You resolve the trade-offs and approve the spec before your agent implements it. It also works on what you already have: review an existing design doc or PR plan, or check whether your docs have drifted from the code.',
+    architecture:
+      'EGM is a set of agent skills: Brainstorm (test an idea and save concepts_brief.md), Draft (turn a brief into design_draft.md, pausing after each section), Review (fresh reviewers across five stages, covering the design, its clarity, its fit with the code and the implementation plan), Resolve (work through findings), Lite (fast track for small changes and bug fixes), Bootstrap (create docs for an existing codebase), Review loop (run a chosen group of reviewers on any document) and Drift report (compare checked-in documents with the current source). Goldfish reviews need an agent that can start fresh subagent contexts; if it cannot, EGM stops the review rather than faking one.',
+    benchmarks:
+      'The README publishes no benchmark numbers. The approach comes from Dave Rensin\'s essay on "elephants and goldfish" in software engineering, and the repository has a TESTING.md describing its checks and verification limits. Judge it on your own design documents.',
+    quickstart:
+      '# Claude Code\nclaude plugin marketplace add google/elephant-goldfish-model\nclaude plugin install egm@egm\n\n# Codex CLI\ncodex plugin marketplace add google/elephant-goldfish-model\ncodex plugin add egm@egm\n\n# Antigravity CLI\nagy plugin install https://github.com/google/elephant-goldfish-model\n\n# Then, in a new session\n/egm:egm-review docs/designs/webhooks.md',
+    keyTakeaways: [
+      'Open-source plugin from Google (Apache-2.0), not an officially supported Google product.',
+      'Elephant drafts with full context; Goldfish subagents review without the conversation.',
+      'Eight skills, from brainstorming to drift reports between docs and code.',
+      'Runs in Claude Code, Codex, Antigravity, ChatGPT and Codex desktop, Claude Cowork and ChatGPT Work.',
+      'Reviews require fresh subagents and do not replace tests or human judgment.',
+    ],
+    faqs: [
+      {
+        question: 'What do "elephant" and "goldfish" mean in EGM?',
+        answer:
+          'The elephant remembers everything: it holds your project context and drafts the specification. The goldfish remembers nothing: reviewers read only the draft and the source material it references, so they spot assumptions the drafting conversation took for granted.',
+      },
+      {
+        question: 'Do I have to write a new spec to try it?',
+        answer:
+          'No. You can review an existing design document, README or PR plan saved as Markdown with egm-review, or compare a folder of docs with the current code using egm-drift-report.',
+      },
+      {
+        question: 'Is EGM an official Google product?',
+        answer:
+          'It is published in Google\'s GitHub organization under Apache 2.0, but the README states it is not an officially supported Google product.',
+      },
+      {
+        question: 'Why does a review stop with an error in my agent?',
+        answer:
+          'Goldfish reviews need fresh subagent contexts. If your agent or harness cannot create them, EGM stops the review instead of running reviewers that can see the earlier conversation.',
+      },
+    ],
+  },
+  'rust-anything': {
+    slug: 'rust-anything',
+    name: 'Rust Anything',
+    repoFullName: 'erkamyaman/rust-anything',
+    githubUrl: 'https://github.com/erkamyaman/rust-anything',
+    image: '/images/Rust Anything by vnhax.net.png',
+    language: 'Rust',
+    license: 'MIT OR Apache-2.0',
+    stars: '10.7k',
+    forks: '872',
+    category: 'Code Migration',
+    topics: ['rust', 'code-migration', 'rewrite', 'napi', 'pyo3', 'mcp', 'claude-code', 'codex'],
+    summary:
+      'A CLI and MCP server that helps you or your coding agent rewrite an app in Rust one function at a time. It records what the original code actually does, replays every recorded case against the Rust port, and only switches a port on when every case matches and a strict gate passes.',
+    metaDescription:
+      'Rust Anything (erkamyaman/rust-anything) review: port Node.js, Python, Go, C, Ruby or Java code to Rust piece by piece, checked against the original. The record–diff–gate loop, results, when Rust is slower, and install.',
+    whyUse:
+      'Asking an AI agent to "rewrite this in Rust" usually produces code that looks right and behaves slightly differently: a float prints another way, an error becomes a panic, a sort order changes. Rust Anything does not translate code itself. It supplies what an agent cannot guess: where the time actually goes (profile), what to port first (analyze), a bridge so callers keep the same API (bridge), the exact behavior to match (record), and a gate that decides when a port is done. The original stays the source of truth, and you can switch a port off again byte for byte.',
+    architecture:
+      'Each unit goes through one loop: profile finds the hot functions in a real run; analyze plans units and risks; bridge generates a Rust crate plus a wrapper (napi for Node, PyO3 for Python, and others); record runs the original on generated edge cases (non-ASCII, -0, NaN, overflow edges, sort order) and your own tests, saving cases.jsonl; your agent writes src/port.rs; diff replays every case and points to the first difference; bench times both sides including the bridge; shadow runs both side by side; gate checks fmt, clippy, tests, unsafe code, error paths and refuses ports that only memorize recorded answers. For a whole server, app record and app lift turn it into one Rust binary once every unit passes. Everything is also exposed as MCP tools and a workflow skill for Claude Code, Codex, Cursor, Gemini CLI and OpenCode.',
+    benchmarks:
+      'The project reports: Prettier from 128.6 s to 6.9 s on 2,360 files with byte-identical output, and json-server lifted to one Rust binary using 3.5 MB of idle memory instead of 74 MB, with 514 of 514 recorded HTTP cases matching. It also publishes slower results: vercel/ms ran at 0.56x per call, and all 29 ported functions of x18n\'s core were slower than the TypeScript when called from JavaScript, because the bridge costs more than the work. These are the project\'s own measurements.',
+    quickstart:
+      '# Install (pick one)\nnpm install -g rust-anything\ncargo install rust-anything\n\n# Register the MCP server and skill with your agents\nrust-anything setup\n\n# Profile a real run and port the slow part (on a copy of the project)\nrust-anything go -- <slow command of your app>\n\n# Done only when this passes\nrust-anything gate <crate>',
+    keyTakeaways: [
+      'Ports code to Rust one unit at a time, proven against recorded behavior of the original.',
+      'Verified for TypeScript/JavaScript, Python, C, Go, Ruby and Java; PHP, C#, Kotlin and PowerShell in preview.',
+      'Project results include Prettier 128.6 s → 6.9 s and json-server 74 MB → 3.5 MB idle.',
+      'Honest about slowdowns: small functions called once per item are often slower in Rust.',
+      'Recording runs your real code, so use a copy and a test database.',
+    ],
+    faqs: [
+      {
+        question: 'Does Rust Anything translate my code to Rust automatically?',
+        answer:
+          'No. You or your coding agent write the Rust. Rust Anything profiles, plans, generates the bridge, records the original behavior, checks the port against it and decides when it is done.',
+      },
+      {
+        question: 'Will my app always be faster in Rust?',
+        answer:
+          'No. A small function called once per item is often slower, because every call crosses the bridge, while V8, the JVM and Go run such functions in nanoseconds. Its bench step gives a verdict, and the go command only switches on a port that is not slower as its callers call it.',
+      },
+      {
+        question: 'Is it safe to run on my production project?',
+        answer:
+          'Run it on a copy. record runs your original code on many generated inputs, so code that writes files, uses a database or calls the network does that once per case. The docs recommend a test database and no production credentials in the environment.',
+      },
+      {
+        question: 'Which languages are supported?',
+        answer:
+          'TypeScript/JavaScript, Python, C, Go, Ruby and Java are supported; PHP, C#, Kotlin and PowerShell are in preview. Each needs its own runtime, for example Node 22.6+ for TypeScript or Python 3.9+.',
+      },
+    ],
+  },
 };
 
 type LiveRepoStats = {

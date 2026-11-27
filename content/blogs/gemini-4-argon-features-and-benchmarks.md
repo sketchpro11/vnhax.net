@@ -2,13 +2,15 @@
 title: "Gemini 4 Argon Explained: DeepMind's Frontier Features & Benchmark Breakdown"
 description: "Gemini 4 Argon is now generally available: where you can use it, the $2/$10 intro price that doubles on 1 December, the 1M input-output token limit, benchmarks vs GPT-6 Astra and Claude Opus 5.5, and how to budget for it."
 date: "2026-10-07"
-updatedAt: "2026-11-08"
+updatedAt: "2026-11-27"
 author: "Umar Hashmi"
 category: "Google AI & Research"
 tags: ["google", "google-deepmind", "gemini-4-argon", "benchmarks", "multimodal-ai", "gemini-api"]
 ---
 
-> **Quick answer (checked 8 November 2026):** **Gemini 4 Argon** is Google DeepMind's flagship model. It was announced on **30 September 2026** for cyber defenders first, and became **generally available on 13 October 2026** in the Gemini API (paid tier), Google AI Studio and Google Cloud. It costs **$2 per million input tokens and $10 per million output tokens until 30 November**, then **$4 / $20 from 1 December 2026**, with cached input 95% cheaper. It has a **1,048,576-token limit shared between input and output**. Google's own benchmarks put it ahead on knowledge work, long context and long video, while Claude Opus 5.5 and GPT-6 Astra still lead some terminal-heavy coding tests.
+> **Update (27 November 2026):** Argon is no longer Google's top model. Google has since released **Gemini 4 Carbon** (its most capable model, GA 10 November), **Gemini 4 Hydrogen** (12 November) and **Gemini 4 Neon** (18 November). From **1 December**, Argon costs the same as Carbon ($4 / $20), and **GitHub Copilot removes Argon on 14 December 2026**, suggesting Carbon instead. For a side-by-side guide, see [Gemini 4 Carbon vs Argon vs Neon vs Hydrogen](/blog/gemini-4-carbon-vs-argon-vs-neon-vs-hydrogen-which-to-use).
+
+> **Quick answer (checked 8 November 2026):** **Gemini 4 Argon** was Google DeepMind's flagship model when it launched. It was announced on **30 September 2026** for cyber defenders first, and became **generally available on 13 October 2026** in the Gemini API (paid tier), Google AI Studio and Google Cloud. It costs **$2 per million input tokens and $10 per million output tokens until 30 November**, then **$4 / $20 from 1 December 2026**, with cached input 95% cheaper. It has a **1,048,576-token limit shared between input and output**. Google's own benchmarks put it ahead on knowledge work, long context and long video, while Claude Opus 5.5 and GPT-6 Astra still lead some terminal-heavy coding tests.
 
 When Google first announced Argon on 30 September, almost nobody could use it. Only vetted security teams in Google's Fairwind Program got access, and developers who tried the model ID got errors. That changed two weeks later. On 13 October Google opened Argon to everyone on the paid Gemini API and Google Cloud, and to Google AI Pro and Ultra subscribers in the Gemini app.
 
@@ -36,7 +38,7 @@ Google also describes how it uses Argon internally. Argon-powered agents helped 
 | Google Cloud (Gemini Enterprise Agent Platform, formerly Vertex AI) | Enterprises; model ID `gemini-4-argon`, GA |
 | Gemini app and AI Mode in Search | Google AI Pro and Ultra subscribers |
 | Google Antigravity | Google AI Ultra subscribers |
-| GitHub Copilot | Copilot Pro+, Max, Business and Enterprise (per GitHub's changelog) |
+| GitHub Copilot | Copilot Pro+, Max, Business and Enterprise, **until 14 December 2026**, when GitHub removes it and suggests Gemini 4 Carbon |
 | Fairwind Program | Vetted cyber defenders get access without cyber guardrails, on a rolling basis |
 
 The model ID is the same everywhere: `gemini-4-argon`.
@@ -156,7 +158,7 @@ No. Argon is only available on the paid tier of the Gemini API.
 Not across the board. In Google's own table, Claude Opus 5.5 leads Terminal-Bench 4.0 (66.4% vs 57.4%), while Argon leads on the Vals Index, long-context retrieval and long-video understanding.
 
 ### Is Gemini 4 Argon in GitHub Copilot?
-Yes. GitHub's changelog lists it for Copilot Pro+, Max, Business and Enterprise plans.
+Only until 14 December 2026. GitHub's [13 November changelog](https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december) lists Argon for removal from all Copilot experiences on that date, with Gemini 4 Carbon as the suggested replacement.
 
 ### Does Gemini 4 Argon hallucinate less than other models?
 In Artificial Analysis's test, yes: a 15% hallucination rate versus 51% for GPT-6 Astra. Its raw accuracy is lower, which suggests it declines to answer more often instead of guessing.
@@ -168,7 +170,9 @@ In Artificial Analysis's test, yes: a 15% hallucination rate versus 51% for GPT-
 - Google Cloud: [Gemini 4 Argon model documentation](https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/gemini/4-argon)
 - Google AI for Developers: [Gemini API pricing](https://ai.google.dev/gemini-api/docs/pricing)
 - Google DeepMind: [Gemini models and evaluations](https://deepmind.google/models/gemini/)
+- Google: [Gemini 4 Carbon is now available](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/) (10 November 2026)
+- GitHub Changelog: [Upcoming deprecation of selected GitHub Copilot models in December](https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december) (13 November 2026)
 - GitHub Changelog: [Gemini 4 Argon in GitHub Copilot](https://github.blog/changelog/2026-10-13-gemini-4-argon-in-github-copilot/)
 - Artificial Analysis: [Gemini 4 Argon returns Google to the top three labs](https://artificialanalysis.ai/articles/gemini-4-argon-google-top-three-labs)
 
-Related on VNHAX: [Claude Haiku 5.5 vs GPT-6.1 Sol](/blog/claude-haiku-5-5-vs-gpt-6-1-sol-token-cost-coding-agents) · [Gemini 3.8 Flash Cyber explained](/blog/what-is-gemini-3-8-flash-cyber-explained) · [Gemini app for Windows](/blog/how-to-download-install-google-gemini-windows-guide)
+Related on VNHAX: [Gemini 4 Carbon vs Argon vs Neon vs Hydrogen](/blog/gemini-4-carbon-vs-argon-vs-neon-vs-hydrogen-which-to-use) · [Claude Haiku 5.5 vs GPT-6.1 Sol](/blog/claude-haiku-5-5-vs-gpt-6-1-sol-token-cost-coding-agents) · [Gemini 3.8 Flash Cyber explained](/blog/what-is-gemini-3-8-flash-cyber-explained) · [Gemini app for Windows](/blog/how-to-download-install-google-gemini-windows-guide)
